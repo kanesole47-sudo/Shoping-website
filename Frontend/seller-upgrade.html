@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Seller - Luxora</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <a href="/" class="logo">
+                <i class="fas fa-gem"></i> Luxora
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="form-container" style="max-width: 500px; text-align: center;">
+        <i class="fas fa-store" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 20px;"></i>
+        <h2>Upgrade to Seller Account</h2>
+        <p style="margin: 20px 0; color: var(--light-text); line-height: 1.8;">
+            Start selling your products on Luxora and reach thousands of customers.
+            Upgrade your account to access seller features.
+        </p>
+        <button class="submit-btn" onclick="upgradeToSeller()" id="upgradeBtn">
+            Upgrade to Seller Account
+        </button>
+        <p style="margin-top: 20px; font-size: 0.9rem; color: var(--light-text);">
+            Already a seller? <a href="seller.html" style="color: var(--primary-color); font-weight: 600;">List Your
+                Products</a>
+        </p>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Luxora. All rights reserved.</p>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                alert('Please log in first');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            if (user.role === 'seller') {
+                alert('You are already a seller!');
+                window.location.href = 'seller.html';
+                return;
+            }
+
+            updateUserNav();
+        });
+
+        function upgradeToSeller() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            user.role = 'seller';
+            localStorage.setItem('user', JSON.stringify(user));
+            alert('Congratulations! You are now a seller!');
+            window.location.href = 'seller.html';
+        }
+    </script>
+</body>
+
+</html>

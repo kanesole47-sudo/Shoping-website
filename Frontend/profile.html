@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Luxora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .profile-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #2c1810 0%, #5c0f0f 50%, #7a1818 100%);
+            border-radius: 20px;
+            padding: 50px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 50px rgba(92, 15, 15, 0.4), 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: glow 8s ease-in-out infinite;
+        }
+
+        .profile-header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+            border-radius: 50%;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.9;
+                transform: scale(1.1);
+            }
+        }
+
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e5c2 50%, #c7a23b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #2c1810;
+            margin-bottom: 25px;
+            border: 6px solid rgba(244, 229, 194, 0.3);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4),
+                0 0 0 12px rgba(212, 175, 55, 0.1),
+                inset 0 4px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .profile-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3), 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .profile-email {
+            font-size: 1.15rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.5px;
+            color: rgba(244, 229, 194, 0.95);
+            font-weight: 400;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #2c1810, #7a1818, #d4af37);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .profile-card:hover::before {
+            opacity: 1;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(92, 15, 15, 0.15), 0 5px 15px rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .profile-card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2c1810, #7a1818);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(92, 15, 15, 0.25), inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .profile-card:hover .profile-card-icon {
+            transform: rotateY(360deg);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .profile-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .profile-card p {
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        .profile-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 15px 30px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #2c1810, #7a1818);
+            color: #f4e5c2;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .action-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(92, 15, 15, 0.4), 0 0 20px rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            color: #ffffff;
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #f9f9f9, #ffffff);
+            color: #2c1810;
+            border: 2px solid rgba(44, 24, 16, 0.2);
+            font-weight: 600;
+        }
+
+        .action-btn.secondary:hover {
+            border-color: #7a1818;
+            color: #7a1818;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(44, 24, 16, 0.15);
+        }
+
+        .action-btn.danger {
+            background: linear-gradient(135deg, #8b0000, #dc143c);
+            color: #ffffff;
+            border: 2px solid rgba(139, 0, 0, 0.3);
+        }
+
+        .action-btn.danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.4);
+            border-color: #dc143c;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <a href="/" class="logo">Luxora</a>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more">
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="seller.html">Start Selling</a>
+                <a href="#">Cart</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <h1 class="profile-name" id="userName">Loading...</h1>
+            <p class="profile-email" id="userEmail">Loading...</p>
+        </div>
+
+        <div class="profile-grid">
+            <div class="profile-card">
+                <div class="profile-card-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <h3>Total Orders</h3>
+                <p>Your purchase history</p>
+                <div class="value">1</div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-card-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Wishlist</h3>
+                <p>Saved for later</p>
+                <div class="value">0</div>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-card-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>Rewards</h3>
+                <p>Available points</p>
+                <div class="value">0</div>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-card-icon" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <h3>Account Details</h3>
+            <div style="margin-top: 20px;">
+                <div style="display: grid; grid-template-columns: 150px 1fr; gap: 15px; font-size: 1rem;">
+                    <strong>Name:</strong>
+                    <span id="displayName">-</span>
+
+                    <strong>Email:</strong>
+                    <span id="displayEmail">-</span>
+
+                    <strong>Account Type:</strong>
+                    <span id="displayRole" style="color: var(--secondary-color); font-weight: 600;">-</span>
+
+                    <strong>Member Since:</strong>
+                    <span id="displayDate">December 2025</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn primary" onclick="window.location.href='seller.html'">
+                    <i class="fas fa-store"></i>
+                    Start Selling
+                </button>
+                <button class="action-btn secondary" onclick="window.location.href='/'">
+                    <i class="fas fa-home"></i>
+                    Continue Shopping
+                </button>
+                <button class="action-btn danger" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Luxora. All rights reserved.</p>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Set user info
+            document.getElementById('userName').textContent = user.name;
+            document.getElementById('userEmail').textContent = user.email;
+            document.getElementById('displayName').textContent = user.name;
+            document.getElementById('displayEmail').textContent = user.email;
+            document.getElementById('displayRole').textContent = user.role === 'seller' ? 'Seller Account' : 'Customer Account';
+
+            // Set avatar initial
+            const initial = user.name.charAt(0).toUpperCase();
+            document.getElementById('profileAvatar').innerHTML = initial;
+        });
+    </script>
+</body>
+
+</html>

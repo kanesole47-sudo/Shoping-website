@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Luxora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .product-details-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .product-detail-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .product-image-large {
+            width: 100%;
+            height: 500px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #f9f9f9;
+            border-radius: 12px;
+        }
+
+        .product-info h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            color: #ffa500;
+            font-size: 1.2rem;
+        }
+
+        .product-price-large {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 20px 0;
+        }
+
+        .product-description-full {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--light-text);
+            margin-bottom: 30px;
+        }
+
+        .buy-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .buy-btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .buy-now {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+        }
+
+        .add-to-cart-btn {
+            background: white;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-card {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <a href="/" class="logo">
+                <i class="fas fa-shopping-bag"></i> Luxora
+            </a>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more">
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="login.html" class="btn-primary">Login</a>
+                <a href="seller.html">Start Selling</a>
+                <a href="#">Cart</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="product-details-container">
+        <div class="product-detail-card">
+            <div>
+                <div class="product-image-large" id="productImage"></div>
+            </div>
+            <div class="product-info">
+                <h1 id="productTitle">Loading...</h1>
+                <div class="product-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span style="color: var(--light-text);">(4.5/5) - 1,234 reviews</span>
+                </div>
+                <div class="product-price-large" id="productPrice">₹0</div>
+                <div class="product-description-full" id="productDescription">
+                    Loading product details...
+                </div>
+                <div class="buy-buttons">
+                    <button class="buy-btn buy-now" onclick="buyNow()">
+                        <i class="fas fa-bolt"></i> Buy Now
+                    </button>
+                    <button class="buy-btn add-to-cart-btn" onclick="addToCart()">
+                        <i class="fas fa-shopping-cart"></i> Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Luxora. All rights reserved.</p>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+    <script>
+        // Get product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            updateUserNav();
+
+            if (!productId) {
+                window.location.href = '/';
+                return;
+            }
+
+            // Fetch all products and find the one with matching ID
+            const products = await api.getProducts();
+            const product = products.find(p => p.id == productId);
+
+            if (!product) {
+                alert('Product not found!');
+                window.location.href = '/';
+                return;
+            }
+
+            // Display product details
+            document.getElementById('productTitle').textContent = product.title;
+            document.getElementById('productPrice').textContent = `₹${product.price}`;
+            document.getElementById('productDescription').textContent = product.description || 'No description available for this product.';
+            document.getElementById('productImage').style.backgroundImage = `url('${product.image}')`;
+        });
+
+        function buyNow() {
+            alert('Order placed successfully! (Demo)');
+        }
+
+        function addToCart() {
+            alert('Added to cart! (Demo)');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1700000000001,
+    "title": "Wireless Bluetooth Headphones",
+    "price": "1499",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80",
+    "description": "High quality sound with noise cancellation.",
+    "sellerId": "admin"
+  },
+  {
+    "id": 1700000000002,
+    "title": "Smart Fitness Watch",
+    "price": "2499",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80",
+    "description": "Track your health and fitness goals.",
+    "sellerId": "admin"
+  },
+  {
+    "id": 1700000000003,
+    "title": "Gaming Mouse RGB",
+    "price": "899",
+    "image": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80",
+    "description": "Precision gaming mouse with customizable RGB lights.",
+    "sellerId": "admin"
+  },
+  {
+    "id": 1700000000004,
+    "title": "4K Action Camera",
+    "price": "5999",
+    "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&q=80",
+    "description": "Capture your adventures in stunning 4K resolution.",
+    "sellerId": "admin"
+  },
+  {
+    "id": 1766985977559,
+    "title": "nike",
+    "price": "4000",
+    "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQkAAACUCAMAAAC3OSx/AAAAY1BMVEUAAAD////7+/v19fXp6enb29tTU1O/v7/w8PAtLS1LS0sjIyONjY15eXnGxsbR0dGrq6uysrJhYWHi4uJmZmaGhoadnZ1FRUU8PDykpKQcHBxzc3MUFBQyMjIODg5YWFiVlZV3klP1AAADq0lEQVR4nO3a2WKqMBAGYAOEsCUhsogFlfd/yoPYniqbWFlC+3/XrQnDZDKJ7nYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALBZ57UnoIvMXXsGu8I7+GvPYbc78JUj4edpEGsQiVOYrzn8IWBU8cvHmnO4KUK2Wkr4uaKmqfbZWhN4EBjJOgPbQWQS4pSuJvWaE7H4Av1wvUAahBBTxkuP3WtPzGDRAYvswpVVRYEYkfIWHXqQbRK64CLN4uRYJ0O1KmS6/t797UAJUQuNdb4kR1EnQyVSXIPN4psvqqXKlxgpS0JxrY83MtgXS4w6nrq+nfnr5f4oI4f8J3I9Ns075XXFynnHOCXCMo3vMBihp9WyqPH6Pc23cxSnXJjknhElmvQOD2xaT26WDb1wvfxIySNH7OcY620+u72m6bcy187TRjJUhZmGGjUPD8rPGU78sTZPWTMZqnRggXZV8ov9+dKcCT/TzUNGnVYYSHTM1z9x9/p6b5NFwk4FtdpRqDanxJ5qjDmkZNJIJMxyjK4wEBafJhlhLp45XSQuYWcq1OU41XhV3Mjvyb5RyfzTpZTdqUCuu8VK9x6vSO72uB9O1/fihEV9Uah6KKbPzUM/V97Nmb3+/+csDxRtdgz36SBTravkf8F9RlsvLg83LpXs2CrvPpElOt08DMjEQx4fX/hXL2Ay6q0MtSiNtS+TX3hj6iNPA0WuqDWwJGqSH3Q8Y3VzVWP2YkQuuyk1hnOh/qSTfifuAXH7AYZKReGfEtnx1E2GlS72CNM4lx3vsqfSF5mdq96+6Z4jF7kEnJTbPilWtSI4NP/unO15Kp/VhVs6RErPm4dhdvfTyCO3P7+MOvsnmwdKjEqGqnkQG2kemoK+J3KoZCoMQ8WEpD3nqTZLcW1vHp4Qz59uvCiwN9M8tAy2h6+Rud4n7mEfU4XBUVtdFZ96CuaLzKjcTivZo91Xvc7aYPPQlr8bBkOGW2we2t6MhMmSVg+2UW+tDieMN3LzMMIbFZMGGn65+3PFT+MgYs1+8vC2kaeJB4YZbreV7NVxKH/CkeXak57Fq4UiUqv+gndGH83Lu0Eyvaw94flcRleKqnnY+NniiWDc3YOT7n9P89AjHBEHynX5OfWswidZ4ajf0lI/VfbXCtMSv+GkOdpFdN1dGQ5lyZbvoX6EN77tNizJUv7nwlCzeRkKeiXZsUziP1MbuhQnz7Nt7/An9gkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJjGPyYFJoDU6e7KAAAAAElFTkSuQmCC",
+    "description": "ye ekdam badiyan shose",
+    "sellerId": 1766983881210
+  }
+]

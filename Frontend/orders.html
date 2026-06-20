@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - Luxora</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .orders-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+
+        .order-id {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .order-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .status-delivered {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-pending {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .order-items {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .order-image {
+            width: 80px;
+            height: 80px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .order-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .order-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .empty-orders i {
+            font-size: 4rem;
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <a href="/" class="logo">
+                <i class="fas fa-shopping-bag"></i> Luxora
+            </a>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for products, brands and more">
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="orders.html">Orders</a>
+                <a href="profile.html">Profile</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="orders-container">
+        <h2 class="section-title">My Orders</h2>
+        <div id="ordersContainer">
+            <div class="empty-orders">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>No orders yet!</h3>
+                <p style="color: var(--light-text); margin-top: 10px;">Start shopping to see your orders here</p>
+                <button class="submit-btn" style="width: auto; margin-top: 20px; padding: 12px 40px;"
+                    onclick="window.location.href='/'">
+                    Start Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Luxora. All rights reserved.</p>
+    </footer>
+
+    <script src="scripts/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            updateUserNav();
+
+            // Demo orders (in a real app, fetch from backend)
+            const mockOrders = [
+                {
+                    id: '1001',
+                    product: 'Wireless Bluetooth Headphones',
+                    price: '1499',
+                    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80',
+                    status: 'delivered',
+                    date: '2025-12-20'
+                }
+            ];
+
+            if (mockOrders.length > 0) {
+                const container = document.getElementById('ordersContainer');
+                container.innerHTML = mockOrders.map(order => `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div class="order-id">Order #${order.id} - ${order.date}</div>
+                            <div class="order-status ${order.status === 'delivered' ? 'status-delivered' : 'status-pending'}">
+                                ${order.status === 'delivered' ? '✓ Delivered' : '⏳ Pending'}
+                            </div>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-image" style="background-image: url('${order.image}');"></div>
+                            <div class="order-details">
+                                <h3>${order.product}</h3>
+                                <div class="order-price">₹${order.price}</div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+
+</html>
